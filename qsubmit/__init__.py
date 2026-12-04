@@ -203,13 +203,13 @@ if __name__ == '__main__':
 #  TODO: it should be automated to reflect changes on cluster automatically
 #  (and made effectively, possibly without this subprocess in every run)
 # sinfo -o "%N %f" | grep gpu | cut -f 2 -d' ' | cut -f 1 -d',' | sort -u
-UFAL_GPU_MEM_OPTIONS = """gpuram11G
-gpuram16G
+UFAL_GPU_MEM_OPTIONS = """gpuram16G
 gpuram24G
 gpuram40G
 gpuram48G
 gpuram64G
 gpuram95G
+gpuram144G
 """.split()
 
 
@@ -501,9 +501,9 @@ class Job:
     def _parse_queue(self, location, queue, gpus, gpu_mem):
         """on ufal, we can use wildcards to specify queues, or number of GPUs to imply GPU queues.
 
-        Furthermore, on ufal we can specify a node (or a wildcard for nodes) by --queue=dll-3gpu[1-5]@qpu-\* . 
+        Furthermore, on ufal we can specify a node (or a wildcard for nodes) by --queue=dll-3gpu[1-5]@qpu-\\* . 
         TODO: if the node specification is wrong, it fails with an ungly error message. And I'm not sure about
-        the node wildcard format, but a full name works, at least, e.g. tdll-3gpu4@gpu-\* .
+        the node wildcard format, but a full name works, at least, e.g. tdll-3gpu4@gpu-\\* .
         """
         if location != "ufal":
             return queue, gpus
